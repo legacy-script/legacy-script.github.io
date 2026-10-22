@@ -1,58 +1,67 @@
-This is a [Tina CMS](https://tina.io/) project for Hugo.
+This is a bilingual blog [Legacy Script](https://legacy-script.github.io/) built with [Hugo](https://gohugo.io/) (ananke theme) and [Tina CMS](https://tina.io/), hosted on [GitHub Pages](https://pages.github.com/).
 
 ## Setup
 
-- Fork this repo
-- Clone the fork your local machine.
-- This starter assumes that you have Hugo installed on your local machine. If not, reference [this guide](https://gohugo.io/getting-started/installing/).
+- This project assumes that you have Hugo (extended) installed on your local machine. If not, reference [this guide](https://gohugo.io/getting-started/installing/).
+- Node.js >= 20 is required for Tina CMS.
 
 ## Local Development
 
-Install the project's dependencies:
+Install the project's dependencies (only needed for Tina CMS):
 
 ```
-pnpm install
+npm install
 ```
 
 Run the project locally:
 
 ```
-pnpm dev
+npm run dev
 ```
 
-Open [http://localhost:1313](http://localhost:1313) with your browser to see the result.
+This starts Tina CMS along with the Hugo dev server. Open [http://localhost:1313](http://localhost:1313) with your browser to see the result; the Tina visual editor is available at `/admin`.
 
-### Building the Starter Locally (Using the hosted content API)
-
-Replace the `.env.example`, with `.env`
+If you only want to edit Markdown files, plain Hugo is enough:
 
 ```
-TINA_CLIENT_ID=<get this from the project you create at app.tina.io>
-TINA_TOKEN=<get this from the project you create at app.tina.io>
-TINA_BRANCH=<Specify the branch with Tina configured>
+hugo server -D
 ```
 
-Build the project:
+## Writing Posts
 
-```bash
-pnpm build
+Posts live in two content directories (see `config.toml`):
+
+- `content/ru/posts/` — Russian (this is the primary language, served at `/`)
+- `content/en/posts/` — English (served at `/en/`)
+
+Create a new Markdown file with frontmatter:
+
+```markdown
+---
+title: My Post Title
+draft: true
+---
+
+Text here...
+```
+
+Posts with `draft: true` are shown locally with `hugo server -D`, but are skipped during production builds until `draft: false` is set. To keep the language switcher working, use the same filename for both language versions.
+
+## Build Locally
+
+```
+npm run build-local
+```
+
+You can also build with plain Hugo (Tina is not required for the build):
+
+```
+hugo --minify
 ```
 
 ## Deploying the Site
 
-This project can easily be deployed using services like [Netlify](https://www.netlify.com/) or [Vercel](https://vercel.com/). 
-
-### Build settings
-
-In general, the build settings will look like so:
-
-<img width="908" alt="hugo-build-settings" src="https://user-images.githubusercontent.com/3323181/198081223-c8830e49-2a77-4c7a-b1cf-bc9a44ca96cf.png">
-
-### Environment variables
-
-When setting up the Netlify/Vercel project, apply the `TINA_CLIENT_ID` & `TINA_TOKEN` environment variables from your [app.tina.io](https://app.tina.io) project. 
-
-The Hugo theme in this starter also depends on using a specific version of Hugo. Set the following environment variable as well: `HUGO_VERSION`: `0.134.2`
+The site is deployed to GitHub Pages automatically: on every push to `main`, the workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the site with `hugo --minify` and deploys the `public/` output.
 
 ## Learn More
 
@@ -60,5 +69,3 @@ To learn more about Tina, take a look at the following resources:
 
 - [Tina Docs](https://tina.io/docs)
 - [Getting Started Guide](https://tina.io/guides/tinacms/non-react-based-ssg/guide/)
-
-You can check out the [Tina GitHub repository](https://github.com/tinacms/tinacms) - your feedback and contributions are welcome!
