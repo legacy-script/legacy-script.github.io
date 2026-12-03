@@ -24,17 +24,14 @@ jobs:
 
       - name: Install Dart Sass
         run: |
+          mkdir -p /opt/dart-sass
           curl -LJ -o /tmp/dart-sass.tar.gz https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz
-          tar -xzf /tmp/dart-sass.tar.gz -C /tmp
-          echo "/tmp/dart-sass/dart-sass" >> $GITHUB_PATH
+          tar -xzf /tmp/dart-sass.tar.gz -C /opt/dart-sass --strip-components=1
+          /opt/dart-sass/sass --version
+          echo "/opt/dart-sass" >> $GITHUB_PATH
 
       - name: Build Hugo
-        run: |
-          hugo --minify 2> /tmp/hugo-err.txt || status=$?
-          if [ -s /tmp/hugo-err.txt ]; then
-            while IFS= read -r line; do echo "::error::$line"; done < /tmp/hugo-err.txt
-          fi
-          exit ${status:-0}
+        run: hugo --minify
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
