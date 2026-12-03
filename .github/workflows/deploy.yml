@@ -29,7 +29,12 @@ jobs:
           echo "/tmp/dart-sass/dart-sass" >> $GITHUB_PATH
 
       - name: Build Hugo
-        run: hugo --minify
+        run: |
+          hugo --minify 2> /tmp/hugo-err.txt || status=$?
+          if [ -s /tmp/hugo-err.txt ]; then
+            while IFS= read -r line; do echo "::error::$line"; done < /tmp/hugo-err.txt
+          fi
+          exit ${status:-0}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
